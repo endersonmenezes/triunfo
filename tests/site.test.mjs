@@ -62,7 +62,8 @@ describe("build servido pelo Vite Preview", () => {
       });
       preview.stdout.on("data", (chunk) => {
         saida += chunk;
-        const endereco = saida.match(/Local:\s+http:\/\/127\.0\.0\.1:(\d+)\//);
+        const saidaLimpa = saida.replace(/\u001B\[[0-?]*[ -/]*[@-~]/g, "");
+        const endereco = saidaLimpa.match(/Local:\s+http:\/\/127\.0\.0\.1:(\d+)\//);
         if (endereco) {
           clearTimeout(timeout);
           urlBase = `http://127.0.0.1:${endereco[1]}`;
