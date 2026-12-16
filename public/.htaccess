@@ -1,0 +1,10 @@
+# Apache: qualquer endereco que nao seja arquivo cai no index.html (o site decide a pagina).
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /index.html [L]
+<IfModule mod_headers.c>
+  <FilesMatch "^assets/">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
